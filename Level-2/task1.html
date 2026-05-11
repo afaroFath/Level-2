@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Tugas Level 2 - Task 1</title>
+
+    <link rel="stylesheet" href="../styles.css" />
+
+    <script type="module" src="../script.js"></script>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="/" aria-current="page"> Home </a>
+      <!-- Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Tugas Level 2 ▼</button>
+
+        <div class="dropdown-content">
+          <a href="/Level-2/task1.html"> Task 1 </a>
+
+          <a href="/Level-2/task2.html"> Task 2 </a>
+
+          <a href="/Level-2/task3.html"> Task 3 </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main style="padding: 20px">
+      <div id="app"></div>
+    </main>
+
+    <!-- PANGGIL DATA LEVEL 1 -->
+    <script src="../Level-1/task1.js"></script>
+
+    <!-- RENDER HTML -->
+    <script>
+      const data = window.profileData || {
+        nama: 'Achmad Fathur Rokhman',
+        profesi: 'Calon Software Developer',
+        alamat:
+          'Jl. Pondok Pinus RT 19/RW 08 Loktabat Utara, Kota Banjarbaru, Kalimantan Selatan',
+        sekolah: [
+          'SDN Utara 6 Banjarbaru',
+          'SMP Negeri 9 Banjarbaru',
+          'SMA Muhammadiyah Martapura',
+          'Universitas Islam Kalimantan Muhammad Arsyad Al Banjari - Teknik Informatika',
+        ],
+        hobi: [
+          'Menulis cerita dan world-building',
+          'Bermain basket',
+          'Membaca',
+          'Jalan-jalan motoran',
+        ],
+      };
+
+      const app = document.getElementById('app');
+
+      const sekolahList = (data.sekolah || [])
+        .map((item) => `<li>${item}</li>`)
+        .join('');
+
+      const hobiList = (data.hobi || [])
+        .map((item) => `<li>${item}</li>`)
+        .join('');
+
+      app.innerHTML = `
+      <h1>Seleksi Level 2 - Task 1</h1>
+      <hr />
+  
+      <h1>${data.nama}</h1>
+      <h3>${data.profesi}</h3>
+  
+      <p>
+        Saya ingin menjadi programmer karena tertarik dengan dunia <strong>teknologi</strong>
+        dan ingin membangun karier di bidang <strong>software development</strong>.
+        Saat ini saya sedang belajar dasar-dasar <em>web development</em> dan JavaScript.
+      </p>
+  
+      <p><strong>Alamat:</strong> ${data.alamat}</p>
+  
+      <div>
+        <h4>Sekolah:</h4>
+        <ol>${sekolahList}</ol>
+      </div>
+  
+      <div>
+        <h4>Hobi:</h4>
+        <ul>${hobiList}</ul>
+      </div>
+  
+      <a href="https://instagram.com/afarokhman" target="_blank">Instagram Saya</a>
+  
+      <br /><br />
+  
+      <img
+      src="data:image/jpeg;base64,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"
+      alt="Logo Koda"
+      width="200"
+    />`;
+    </script>
+  </body>
+</html>
